@@ -7,6 +7,9 @@ import { errorHandler } from './middleware/errorHandler.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
 import { logger } from './middleware/logger.js';
 import productsRouter from './routes/productsRoutes.js';
+import authRouter from './routes/authRoutes.js';
+import { errors } from 'celebrate';
+import cookieParser from 'cookie-parser';
 
 const app = express();
 const PORT = process.env.PORT ?? 3030;
@@ -15,10 +18,13 @@ app.use(logger);
 
 app.use(express.json());
 app.use(cors());
+app.use(cookieParser());
 
 app.use(productsRouter);
+app.use(authRouter);
 
 app.use(notFoundHandler);
+app.use(errors());
 app.use(errorHandler);
 
 await connectMongoDB();
