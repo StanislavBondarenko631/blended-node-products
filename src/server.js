@@ -10,6 +10,7 @@ import productsRouter from './routes/productsRoutes.js';
 import authRouter from './routes/authRoutes.js';
 import { errors } from 'celebrate';
 import cookieParser from 'cookie-parser';
+import userRouter from './routes/userRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT ?? 3030;
@@ -22,6 +23,7 @@ app.use(cookieParser());
 
 app.use(productsRouter);
 app.use(authRouter);
+app.use(userRouter);
 
 app.use(notFoundHandler);
 app.use(errors());
