@@ -14,3 +14,18 @@ export const loginUserSchema = {
     password: Joi.string().required().min(8),
   }),
 };
+
+export const requestResetEmailSchema = {
+  [Segments.BODY]: Joi.object({
+    email: Joi.string().required().email(),
+  }),
+};
+
+export const resetPasswordSchema = {
+  [Segments.BODY]: Joi.object({
+    password: Joi.string().required(),
+    token: Joi.string().required()
+  }
+  )
+};
+
